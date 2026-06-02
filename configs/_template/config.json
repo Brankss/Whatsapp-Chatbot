@@ -1,0 +1,64 @@
+{
+  "business": {
+    "name": "NOME ATTIVITÀ",
+    "description": "Breve descrizione dell'attività",
+    "hours": "Es. Lun–Sab 9:00–19:00",
+    "address": "Via ..., Città",
+    "phone": "+39 ..."
+  },
+  "settings": {
+    "welcomeMessage": "Benvenuto da *NOME ATTIVITÀ*! Sono l'assistente virtuale.",
+    "fallbackMessage": "Scusa, non ho capito 🤔 Scegli un'opzione qui sotto:",
+    "operatorHandoffMessage": "Ti metto in contatto con un operatore. Scrivi *menu* per tornare alle opzioni.",
+    "sessionTimeoutMinutes": 30
+  },
+  "menu": {
+    "prompt": "Come posso aiutarti? Rispondi con il numero 👇",
+    "options": [
+      {
+        "key": "1",
+        "label": "ℹ️ Informazioni",
+        "match": ["info", "informazioni"],
+        "action": "reply",
+        "response": "Inserisci qui le informazioni principali sull'attività."
+      },
+      {
+        "key": "2",
+        "label": "🕐 Orari",
+        "match": ["orari", "orario"],
+        "action": "reply",
+        "response": "Inserisci qui gli orari di apertura."
+      },
+      {
+        "key": "3",
+        "label": "📍 Dove siamo",
+        "match": ["dove", "indirizzo"],
+        "action": "reply",
+        "response": "Inserisci qui l'indirizzo."
+      },
+      {
+        "key": "4",
+        "label": "📅 Richiedi un appuntamento",
+        "match": ["appuntamento", "prenota", "prenotazione"],
+        "action": "flow",
+        "flow": "booking"
+      },
+      {
+        "key": "5",
+        "label": "👤 Parla con un operatore",
+        "match": ["operatore", "assistenza"],
+        "action": "handoff"
+      }
+    ]
+  },
+  "flows": {
+    "booking": {
+      "steps": [
+        { "id": "nome", "prompt": "A che nome?" },
+        { "id": "recapito", "prompt": "Lasciami un recapito (telefono o email)." },
+        { "id": "quando", "prompt": "Per quando? (giorno e ora)" }
+      ],
+      "completionMessage": "✅ Grazie {nome}! Richiesta registrata per {quando}. Ti contatteremo al più presto."
+    }
+  }
+}

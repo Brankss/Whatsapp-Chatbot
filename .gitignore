@@ -1,0 +1,18 @@
+# Dipendenze
+node_modules/
+
+# Stato di autenticazione WhatsApp (NON committare: contiene la sessione del numero!)
+auth/
+auth_*/
+*.auth/
+
+# Variabili d'ambiente
+.env
+
+# Log
+*.log
+logs/
+
+# Sistema
+.DS_Store
+Thumbs.db

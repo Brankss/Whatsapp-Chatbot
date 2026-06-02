@@ -1,0 +1,64 @@
+{
+  "business": {
+    "name": "Pizzeria Da Mario",
+    "description": "Pizzeria napoletana nel cuore della città",
+    "hours": "Martedì–Domenica, 18:00–23:30 (lunedì chiuso)",
+    "address": "Via Roma 42, Milano",
+    "phone": "+39 02 1234567"
+  },
+  "settings": {
+    "welcomeMessage": "Benvenuto da *Pizzeria Da Mario* 🍕\nSono l'assistente virtuale e rispondo subito alle tue domande!",
+    "fallbackMessage": "Scusa, non ho capito 🤔 Scegli una delle opzioni qui sotto:",
+    "operatorHandoffMessage": "Ti metto in contatto con un nostro operatore 👨‍🍳 Ti risponderà a breve!\nNel frattempo puoi scrivere *menu* per tornare alle opzioni.",
+    "sessionTimeoutMinutes": 30
+  },
+  "menu": {
+    "prompt": "Come posso aiutarti? Rispondi con il *numero* dell'opzione 👇",
+    "options": [
+      {
+        "key": "1",
+        "label": "🍕 Menù e prezzi",
+        "match": ["menù", "menu", "prezzi", "listino", "pizze", "pizza"],
+        "action": "reply",
+        "response": "Ecco il nostro menù 🍕\n\n• Margherita — €6\n• Marinara — €5\n• Diavola — €8\n• Quattro Formaggi — €9\n• Capricciosa — €9\n\nBibite €2–4 · Coperto €1,50\n\nVuoi prenotare un tavolo? Scrivi *4* 😉"
+      },
+      {
+        "key": "2",
+        "label": "🕐 Orari di apertura",
+        "match": ["orari", "orario", "aperto", "quando"],
+        "action": "reply",
+        "response": "Siamo aperti *Martedì–Domenica, 18:00–23:30* 🕐\nLunedì chiuso."
+      },
+      {
+        "key": "3",
+        "label": "📍 Dove siamo",
+        "match": ["dove", "indirizzo", "mappa", "via", "posizione"],
+        "action": "reply",
+        "response": "Ci trovi in *Via Roma 42, Milano* 📍\nTi aspettiamo!"
+      },
+      {
+        "key": "4",
+        "label": "📅 Prenota un tavolo",
+        "match": ["prenota", "prenotazione", "tavolo", "prenotare"],
+        "action": "flow",
+        "flow": "booking"
+      },
+      {
+        "key": "5",
+        "label": "👤 Parla con un operatore",
+        "match": ["operatore", "umano", "persona", "aiuto", "assistenza"],
+        "action": "handoff"
+      }
+    ]
+  },
+  "flows": {
+    "booking": {
+      "steps": [
+        { "id": "nome", "prompt": "Perfetto! 📅 A che *nome* faccio la prenotazione?" },
+        { "id": "persone", "prompt": "Per *quante persone*?" },
+        { "id": "quando", "prompt": "Per *quando*? (giorno e ora, es. \"sabato alle 20:30\")" }
+      ],
+      "completionMessage": "✅ Grazie *{nome}*!\nHo registrato la richiesta di prenotazione:\n\n• Persone: {persone}\n• Quando: {quando}\n\nTi confermiamo al più presto. A presto! 🍕"
+    }
+  }
+}
